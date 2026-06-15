@@ -114,7 +114,7 @@ namespace Buyonic.DAL.Migrations
                         {
                             Id = 1,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b0367570-5e45-40a0-9f1b-6d11b6a88a1c",
+                            ConcurrencyStamp = "e1ec3f28-ef95-4e7d-ad27-286b595a07dc",
                             Email = "ahmed@mail.com",
                             EmailConfirmed = false,
                             LockoutEnabled = false,
@@ -135,7 +135,7 @@ namespace Buyonic.DAL.Migrations
                         {
                             Id = 2,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "1bcf7654-0437-4714-98fb-6eda5d9fa05f",
+                            ConcurrencyStamp = "36bf0752-6a5e-4e6c-9c50-c9a2c4d6ccf6",
                             Email = "sara@mail.com",
                             EmailConfirmed = false,
                             LockoutEnabled = false,
@@ -156,7 +156,7 @@ namespace Buyonic.DAL.Migrations
                         {
                             Id = 3,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "a2afcabd-d9f1-4a4a-abdb-006da65b9db8",
+                            ConcurrencyStamp = "02ad05ba-19fa-49ad-aa58-6917855261f8",
                             Email = "store@mail.com",
                             EmailConfirmed = false,
                             LockoutEnabled = false,
@@ -172,6 +172,27 @@ namespace Buyonic.DAL.Migrations
                             isActive = true,
                             isDeleted = false,
                             lastName = "Owner"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "f339f039-b298-4232-a4f4-e6256e5b0c3e",
+                            Email = "admin@techxpress.com",
+                            EmailConfirmed = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@TECHXPRESS.COM",
+                            NormalizedUserName = "ADMIN@TECHXPRESS.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEKyGwLDN+tZyAFPQ74x6xZpmStNgyRKcAgi3Z6z5wmWv4MiPX3+Z0GFmd4Tj638Mw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "a1b2c3d4-0004-0000-0000-000000000000",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@techxpress.com",
+                            createdAt = new DateTime(2026, 6, 6, 10, 30, 0, 0, DateTimeKind.Utc),
+                            firstName = "TechXpress",
+                            isActive = true,
+                            isDeleted = false,
+                            lastName = "Admin"
                         });
                 });
 
@@ -769,6 +790,12 @@ namespace Buyonic.DAL.Migrations
                             Id = 3,
                             Name = "Seller",
                             NormalizedName = "SELLER"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Vendor",
+                            NormalizedName = "VENDOR"
                         });
                 });
 
@@ -870,6 +897,11 @@ namespace Buyonic.DAL.Migrations
                         {
                             UserId = 3,
                             RoleId = 3
+                        },
+                        new
+                        {
+                            UserId = 4,
+                            RoleId = 1
                         });
                 });
 

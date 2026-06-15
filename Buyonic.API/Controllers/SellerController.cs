@@ -36,7 +36,7 @@ namespace Buyonic.API.Controllers
         }
 
         // GET: api/seller/me  (must be before {id} so "me" is not bound as an int)
-        [Authorize(Roles = "Seller")]
+        [Authorize(Roles = "Seller,Vendor")]
         [HttpGet("me")]
         public async Task<IActionResult> GetCurrentSeller()
         {

@@ -69,7 +69,7 @@ namespace Buyonic.API.Controllers
         }
 
         // POST: api/category
-        [Authorize(Roles = "Seller,Admin")]
+        [Authorize(Roles = "Seller,Vendor,Admin")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateCategoryDTO category)
         {

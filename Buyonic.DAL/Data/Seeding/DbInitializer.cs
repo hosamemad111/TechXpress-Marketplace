@@ -12,10 +12,11 @@ namespace Buyonic.DAL
             var seedDate = new DateTime(2026, 6, 6, 10, 30, 0, DateTimeKind.Utc);
             // 1. Roles
             modelBuilder.Entity<IdentityRole<int>>().HasData(
-                new IdentityRole<int> { Id = 1, Name = "Admin", NormalizedName = "ADMIN" },
-                new IdentityRole<int> { Id = 2, Name = "Customer", NormalizedName = "CUSTOMER" },
-                new IdentityRole<int> { Id = 3, Name = "Seller", NormalizedName = "SELLER" }
-            );
+            new IdentityRole<int> { Id = 1, Name = "Admin", NormalizedName = "ADMIN" },
+            new IdentityRole<int> { Id = 2, Name = "Customer", NormalizedName = "CUSTOMER" },
+            new IdentityRole<int> { Id = 3, Name = "Seller", NormalizedName = "SELLER" },
+            new IdentityRole<int> { Id = 4, Name = "Vendor", NormalizedName = "VENDOR" }
+ );
 
             // 2. ApplicationUsers
             //var hasher = new PasswordHasher<ApplicationUser>();
@@ -23,14 +24,28 @@ namespace Buyonic.DAL
             var user1 = new ApplicationUser { Id = 1, UserName = "ahmed@mail.com", PasswordHash =passwordHash, NormalizedUserName = "AHMED@MAIL.COM", Email = "ahmed@mail.com", NormalizedEmail = "AHMED@MAIL.COM", firstName = "Ahmed", lastName = "Ali", isActive = true, createdAt = seedDate, SecurityStamp = "a1b2c3d4-0001-0000-0000-000000000000" };
             var user2 = new ApplicationUser { Id = 2, UserName = "sara@mail.com", PasswordHash = passwordHash, NormalizedUserName = "SARA@MAIL.COM", Email = "sara@mail.com", NormalizedEmail = "SARA@MAIL.COM", firstName = "Sara", lastName = "Omar", isActive = true, createdAt = seedDate, SecurityStamp = "a1b2c3d4-0002-0000-0000-000000000000" };
             var user3 = new ApplicationUser { Id = 3, UserName = "store@mail.com", PasswordHash = passwordHash, NormalizedUserName = "STORE@MAIL.COM", Email = "store@mail.com", NormalizedEmail = "STORE@MAIL.COM", firstName = "Store", lastName = "Owner", isActive = true, createdAt = seedDate, SecurityStamp = "a1b2c3d4-0003-0000-0000-000000000000" };
-            
-            modelBuilder.Entity<ApplicationUser>().HasData(user1, user2, user3);
+            var adminUser = new ApplicationUser
+            {
+                Id = 4,
+                UserName = "admin@techxpress.com",
+                PasswordHash = passwordHash,
+                NormalizedUserName = "ADMIN@TECHXPRESS.COM",
+                Email = "admin@techxpress.com",
+                NormalizedEmail = "ADMIN@TECHXPRESS.COM",
+                firstName = "TechXpress",
+                lastName = "Admin",
+                isActive = true,
+                createdAt = seedDate,
+                SecurityStamp = "a1b2c3d4-0004-0000-0000-000000000000"
+            };
 
+            modelBuilder.Entity<ApplicationUser>().HasData(user1, user2, user3, adminUser);
             // 3. UserRoles
             modelBuilder.Entity<IdentityUserRole<int>>().HasData(
                 new IdentityUserRole<int> { UserId = 1, RoleId = 2 },
                 new IdentityUserRole<int> { UserId = 2, RoleId = 2 },
-                new IdentityUserRole<int> { UserId = 3, RoleId = 3 }
+                new IdentityUserRole<int> { UserId = 3, RoleId = 3 },
+                new IdentityUserRole<int> { UserId = 4, RoleId = 1 }
             );
 
             // 4. Categories

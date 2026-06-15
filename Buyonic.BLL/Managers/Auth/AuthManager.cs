@@ -42,12 +42,52 @@ namespace Buyonic.BLL
             if (!result.Succeeded) return result.Errors;
 
             var accountType = char.ToUpper(dto.AccountType[0]) + dto.AccountType.Substring(1).ToLower();
-            await _userManager.AddToRoleAsync(user, accountType);
 
-            if (accountType == "Customer")
-                _unitOfWork.CustomerRepository.Add(new Customer { userId = user.Id, address = dto.Address });
+            if (accountType == "Vendor")
+            {
+                await _userManager.AddToRoleAsync(user, "Vendor");
+
+                _unitOfWork.SellerRepository.Add(new Seller
+                {
+                    UserId = user.Id,
+                    StoreName = dto.StoreName
+                });
+            }
             else if (accountType == "Seller")
-                _unitOfWork.SellerRepository.Add(new Seller { UserId = user.Id, StoreName = dto.StoreName });
+            {
+                await _userManager.AddToRoleAsync(user, "Seller");
+
+                _unitOfWork.SellerRepository.Add(new Seller
+                {
+                    UserId = user.Id,
+                    StoreName = dto.StoreName
+                });
+            }
+            else if (accountType == "Customer")
+            {
+                await _userManager.AddToRoleAsync(user, "Customer");
+
+                _unitOfWork.CustomerRepository.Add(new Customer
+                {
+                    userId = user.Id,
+                    address = dto.Address
+                });
+            }
+            else if (accountType == "Admin")
+            {
+                await _userManager.AddToRoleAsync(user, "Admin");
+            }
+            else
+            {
+                return new List<IdentityError>
+    {
+        new IdentityError
+        {
+            Code = "InvalidAccountType",
+            Description = "Invalid account type."
+        }
+    };
+            }
 
             await _unitOfWork.SaveAsync();
             return null;
