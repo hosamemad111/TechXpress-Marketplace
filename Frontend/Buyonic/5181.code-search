@@ -1,0 +1,9 @@
+# Query: 5181
+# ContextLines: 1
+
+1 result - 1 file
+
+src\environments\environment.ts:
+  2    production: false,
+  3:   apiUrl: 'http://localhost:5000/api'
+  4  };
